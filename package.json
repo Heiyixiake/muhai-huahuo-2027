@@ -1,0 +1,16 @@
+{
+  "name": "muhai-huahuo-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "暮海花火 · 2027 — 3D 海边跨年互动场景（本地镜像）",
+  "type": "module",
+  "scripts": {
+    "mirror": "node scripts/mirror.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
