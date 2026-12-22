@@ -1,13 +1,23 @@
 {
   "name": "muhai-huahuo-2027",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "暮海花火 · 2027 — 3D 海边跨年互动场景（本地镜像）",
+  "description": "暮海花火 · 2027 — 可读、可维护的 Three.js 互动场景源码",
   "type": "module",
   "scripts": {
-    "mirror": "node scripts/mirror.mjs",
-    "dev": "node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs"
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "stable": "node scripts/serve.mjs",
+    "mirror": "node scripts/mirror.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0",
+    "webm-muxer": "^5.1.4"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
   },
   "engines": {
     "node": ">=18"

@@ -1,10 +1,14 @@
-// 把线上站点完整镜像到本地 site/ 目录。
-// 用法: node scripts/mirror.mjs
+// 把指定站点完整镜像到本地 site/ 目录。
+// 用法: ASSET_ORIGIN=https://your-site.example node scripts/mirror.mjs
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ORIGIN = 'https://muhai-huahuo-2027.pages.dev';
+const ORIGIN = (process.env.ASSET_ORIGIN || '').replace(/\/$/, '');
+if (!ORIGIN) {
+  console.error('请先设置环境变量 ASSET_ORIGIN（例如 ASSET_ORIGIN=https://your-site.example）。');
+  process.exit(1);
+}
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
 
@@ -53,8 +57,17 @@ const MANIFEST = [
   'day.webp',
   'sunset.webp',
 
-  // 环境光照
+  // 环境光照与音频
   'light.hdr',
+  'tide.mp3',
+  'bang_02.mp3',
+  'bang_06.mp3',
+  'fw_01.mp3',
+  'fw_02.mp3',
+  'fw_03.mp3',
+  'fw_04.mp3',
+  'fw_05.mp3',
+  'fw_06.mp3',
 ];
 
 const BINARY_EXT = /\.(glb|gltf|hdr|exr|webp|png|jpe?g|avif|gif|svg|ico|mp3|ogg|wav|m4a|woff2?|ttf|otf|json|wasm|basis|ktx2|bin)$/i;

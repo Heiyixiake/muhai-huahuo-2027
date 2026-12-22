@@ -15,13 +15,9 @@ echo Node:
 node -v
 echo.
 
-if exist "site\index.html" echo site\ already exists, re-syncing and overwriting ...
-echo [1/2] Downloading assets from the live site ...
-echo.
-node scripts\mirror.mjs
-if errorlevel 1 goto MIRRORFAIL
-
-if not exist "site\index.html" goto NOINDEX
+if exist "site\index.html" goto SERVE
+echo [1/2] Site assets are missing. Set ASSET_ORIGIN and run: node scripts\mirror.mjs
+goto NOINDEX
 
 :SERVE
 echo [1/2] Assets ready: site\
