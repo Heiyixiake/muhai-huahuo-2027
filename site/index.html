@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>暮海花火 · 2027</title>
+    <meta name="description" content="在跨年夜晚的海滩上漫步，点亮烟火、更换相框照片、写下祝福，把这片暮色海分享给想念的人。" />
+    <meta name="theme-color" content="#211929" />
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-BvtAYGGi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9aTk-7c.css">
+  </head>
+  <body>
+    <canvas id="world" aria-label="跨年沙滩，点击进入漫游 · Esc 释放鼠标，点击道具互动"></canvas>
+    <div id="hud">
+      <i id="aim"></i>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 50 42">
+            <path
+              d="M1 30q6 -4 12 -1t12 0 12 0 12 -1M8 36q4 -3 11 -1t12 0 11 0M11 24a14 14 0 0 1 28 0M25 1v5M4 21l4 1M9 9l4 4M41 9l-4 4M46 21l-4 1"
+            />
+          </svg>
+          <div>暮海花火<small>NEW YEAR &nbsp; 2027</small></div>
+        </div>
+        <nav>
+          <button id="share" aria-label="分享" title="分享这片海">
+            <svg viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="2.6" />
+              <circle cx="6" cy="12" r="2.6" />
+              <circle cx="18" cy="19" r="2.6" />
+              <path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4" />
+            </svg>
+          </button>
+          <button id="audio" aria-label="开启声音" title="声音">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4" />
+              <path class="silent" d="M3 3l18 18" />
+            </svg>
+          </button>
+          <button id="help" aria-label="操作说明" title="操作说明">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 9a3 3 0 1 1 4 2.8c-.75.32-1 1-1 1.8m0 3v.1" />
+            </svg>
+          </button>
+          <button id="settings" aria-label="设置" title="设置">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9.4 4.1l1-2h3.2l1 2 2 .9 2.3-.5 2 2.6-1.1 1.9.6 2 1.6 1.5-.8 3-2.2.5-1.3 1.7.1 2.2-2.9 1.5-1.6-1.6h-2.6L9 21.4 6.2 20l.1-2.3L5 16l-2.2-.5-.8-3L3.6 11l.6-2-1.1-1.9 2-2.6 2.3.5Z"
+              />
+              <circle cx="12" cy="12" r="3.4" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <div id="walk"><i></i></div>
+      <button id="jump" aria-label="跳跃">
+        <svg viewBox="0 0 24 24"><path d="M6 10 12 4 18 10M12 4v13M5 21h14" /></svg></button
+      ><button id="focus"></button>
+      <div id="hint">
+        <span><b>W A S D</b> 移动</span><span>空格跳跃</span><span>点击进入漫游</span
+        ><span>Esc 释放鼠标</span>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <dialog id="panel">
+      <button class="close" aria-label="关闭">×</button>
+      <section></section>
+    </dialog>
+    <div id="loading">
+      <div>
+        <em>2027</em>暮海花火<small id="loadmsg">海风正在抵达</small>
+        <div class="loadbar" aria-hidden="true"><i id="loadfill"></i></div>
+        <span id="loadpct">0%</span>
+      </div>
+    </div>
+  </body>
+</html>
